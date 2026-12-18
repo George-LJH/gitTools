@@ -57,6 +57,50 @@ elif [[ "$1" == "remove" ]]; then
     git remote remove origin
 elif [[ "$1" == "login" ]]; then
     gh auth login
+elif [[ "$1" == "logout" ]]; then
+    gh auth logout
+elif [[ "$1" == "undo" ]]; then
+    git reset --soft HEAD~1
+elif [[ "$1" == "undoAll" ]]; then
+    read -p "Are you sure you want to undo all changes? This will reset your branch to the previous commit. (y/n): " confirm
+    if [[ "$confirm" == "y" || "$confirm" == "Y" ]]; then
+        git reset --hard HEAD~1
+        git push origin HEAD --force
+    else
+        echo "Action canceled."
+    fi 
+elif [[ "$1" == "gotoBranch" ]]; then
+    if [[ -z "$2" ]]; then
+        echo "Please provide a branch name."
+    else
+        if git show-ref --verify --quiet "refs/heads/$2"; then
+            git checkout "$2"
+        else
+            git checkout -b "$2"
+        fi
+    fi
+
+elif [[ "$1" == "help" ]]; then
+    echo "gitTools - A simple GitHub CLI wrapper"
+    echo "Usage: gitTools <command> [options]"
+    echo "Commands:"
+    echo "  setName <username>          Set your GitHub username"
+    echo "  getName                     Get your GitHub username"
+    echo "  clone <repo>                Clone a repository (e.g., user/repo or my repo)"
+    echo "  commit <message>            Commit changes with a message"
+    echo "  pull                        Pull changes from the remote repository"
+    echo "  push                        Push changes to the remote repository"
+    echo "  status                      Show the status of the repository"
+    echo "  ship <message>              Commit and push changes with a message"
+    echo "  make [repo] [visibility]    Create a new repository (e.g., user/repo or my repo)"
+    echo "  link <repo>                 Link the local repository to a remote (e.g., user/repo or my repo)"
+    echo "  remove                      Remove the remote origin"
+    echo "  login                       Log in to GitHub using gh CLI"
+    echo "  logout                      Log out from GitHub using gh CLI"
+    echo "  undo                        Undo the last commit"
+    echo "  undoAll                     Undo all changes"
+    echo "  gotoBranch <branch>         Switch to a different branch"
+
 
 else 
     git "$@"
