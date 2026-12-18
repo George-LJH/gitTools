@@ -13,19 +13,51 @@ elif [[ "$1" == "clone"  ]]; then
         fullCmd="$(cat ~/.config/gitTool/config)/$3"
         git clone "https://github.com/$fullCmd"
     fi
-elif [[ "$1" == "save"  ]]; then
+elif [[ "$1" == "commit"  ]]; then
     git add .
     git commit -m "$2"
 elif [[ "$1" == "pull"  ]]; then
     git pull
 elif [[ "$1" == "push"  ]]; then
-    git push
+    git push -u origin HEAD
 elif [[ "$1" == "status"  ]]; then
     git status
 elif [[ "$1" == "ship"  ]]; then
     git add .
     git commit -m "$2"
-    git push
+    git push -u origin HEAD
 elif [[ "$1" == "make"  ]]; then
     git init
+    if [[ -n "$2" ]]; then
+        if [[ "$2" == *"/"* ]]; then
+            repoName="$2"
+            visibility="--$3"
+        elif [[ "$2" == "my" ]]; then
+            repoName="$(cat ~/.config/gitTool/config)/$3"
+            visibility="--$4"
+        fi
+        if [[ "$visibility" == "--" ]]; then
+            visibility="--public"
+        fi
+        gh repo create "$repoName" $visibility --source=. --remote=origin
+    fi
+    
+elif [[ "$1" == "link" ]]; then
+    if [[ -z "$(git remote)"  ]]; then
+        if [[ "$2" == *"/"* ]]; then
+            git remote add origin "https://github.com/$2"
+        elif [[ "$2" == "my" ]]; then
+            fullCmd="$(cat ~/.config/gitTool/config)/$3"
+            git remote add origin "https://github.com/$fullCmd"
+        fi
+    else
+        echo "Remote already exists. Use 'gitTools remove' to remove it first."
+    fi
+elif [[ "$1" == "remove" ]]; then
+    git remote remove origin
+elif [[ "$1" == "login" ]]; then
+    gh auth login
+
+else 
+    git "$@"
 fi
