@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+if [[ "$1" == "setName"  ]]; then 
+
+    mkdir -p ~/.config/gitTool && echo "$2" > ~/.config/gitTool/config
+elif [[ "$1" == "getName"  ]]; then
+
+    cat ~/.config/gitTool/config
+elif [[ "$1" == "clone"  ]]; then
+    if [[ "$2" == *"/"* ]]; then
+        git clone "https://github.com/$2"
+    elif [[ "$2" == "my" ]]; then
+        fullCmd="$(cat ~/.config/gitTool/config)/$3"
+        git clone "https://github.com/$fullCmd"
+    fi
+elif [[ "$1" == "save"  ]]; then
+    git add .
+    git commit -m "$2"
+elif [[ "$1" == "pull"  ]]; then
+    git pull
+elif [[ "$1" == "push"  ]]; then
+    git push
+elif [[ "$1" == "status"  ]]; then
+    git status
+elif [[ "$1" == "ship"  ]]; then
+    git add .
+    git commit -m "$2"
+    git push
+elif [[ "$1" == "make"  ]]; then
+    git init
+fi
