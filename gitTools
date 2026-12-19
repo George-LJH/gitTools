@@ -69,7 +69,7 @@ elif [[ "$1" == "undoAll" ]]; then
     else
         echo "Action canceled."
     fi 
-elif [[ "$1" == "gotoBranch" ]]; then
+elif [[ "$1" == "goto" ]]; then
     if [[ -z "$2" ]]; then
         echo "Please provide a branch name."
     else
@@ -99,7 +99,7 @@ elif [[ "$1" == "help" ]]; then
     echo "  logout                      Log out from GitHub using gh CLI"
     echo "  undo                        Undo the last commit"
     echo "  undoAll                     Undo all changes"
-    echo "  gotoBranch <branch>         Switch to a different branch"
+    echo "  goto <branch>         Switch to a different branch"
 
 
 else 
