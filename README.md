@@ -10,14 +10,13 @@ A git & gh wraper made for simplicity.
 
 ## Installation
 
-Install gitTools with git.
+Install gitTools with one command:
 
 ```bash
-  git clone https://github.com/George-LJH/gitTools
-  cd gitTools
-  bash setup.sh
+curl -fsSL https://raw.githubusercontent.com/George-LJH/gitTools/master/setup.sh | bash
 ```
-After running this, you can now use gitTools simply by typing gitTools.
+
+The installer uses `sudo` to install gitTools in `/usr/local/bin`. You can optionally enter your GitHub username when prompted, or press Enter to skip. After installation, run `gitTools` from your terminal.
 ## Usage Reference
 
 | Parameter | Description | Syntax |
