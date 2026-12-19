@@ -10,19 +10,14 @@ A git & gh wraper made for simplicity.
 
 ## Installation
 
-Install gitTools with git
+Install gitTools with git.
 
 ```bash
   git clone https://github.com/George-LJH/gitTools
-  clear
   cd gitTools
   bash setup.sh
-  cd ..
-  rm -rf gitTools
-  clear
-  echo "gitTools setup complete"
 ```
-    
+After running this, you can now use gitTools simply by typing gitTools.
 ## Usage Reference
 
 | Parameter | Description | Syntax |
