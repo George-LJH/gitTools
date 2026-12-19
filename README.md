@@ -14,8 +14,13 @@ Install gitTools with git
 
 ```bash
   git clone https://github.com/George-LJH/gitTools
+  clear
   cd gitTools
   bash setup.sh
+  cd ..
+  rm -rf gitTools
+  clear
+  echo "gitTools setup complete"
 ```
     
 ## Usage Reference
